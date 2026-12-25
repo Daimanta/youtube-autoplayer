@@ -55,7 +55,7 @@ public class YoutubeDownloadService {
         List<String> downloadArgumentList = new ArrayList<>();
         downloadArgumentList.add(LiveSettings.ytdlp);
         downloadArgumentList.add(wrap(video));
-        downloadArgumentList.addAll(List.of("--write-info-json", "--write-subs", "-q"));
+        downloadArgumentList.addAll(List.of("--write-info-json", "--js-runtimes", "deno", "--write-subs", "-q"));
         downloadArgumentList.addAll(List.of("-P", wrap(folderPath), "-o", wrap(targetFileName)));
         downloadArgumentList.addAll(List.of("-S", String.format(wrap("height:%s"), LiveSettings.maxResolution)));
         String[] downloadArguments = downloadArgumentList.toArray(new String[]{});
